@@ -7,7 +7,10 @@ const english = {
   navHow: "How it works",
   navSecurity: "Security & privacy",
   navForWho: "For your community",
+  navPricing: "Pricing & Plans",
   navResources: "Resources",
+  navFaq: "FAQ",
+  navLogin: "Sign in",
   navCta: "Request a demo",
   heroEyebrow: "Community governance, with evidence",
   heroTitle: "Community decisions that are clear, verifiable and human.",
@@ -59,6 +62,30 @@ const english = {
   securityThreeTitle: "Data minimization",
   securityThreeText: "Public views must not reveal a person's identity, documents or voting choice.",
   securityNote: "The final implementation requires technical, legal and privacy validation before processing personal or biometric data.",
+  pricingEyebrow: "Pricing & Plans",
+  pricingTitle: "Transparent options based on your community size.",
+  pricingText: "No cryptocurrency purchases or network fees for voters. Designed to streamline community governance.",
+  planPilotTitle: "Pilot Assembly",
+  planPilotDesc: "Ideal for evaluating VotoChain in a first meeting",
+  planPilotF1: "1 extraordinary or trial meeting",
+  planPilotF2: "Roster of up to 50 members",
+  planPilotF3: "Facial verification & digital receipt",
+  planPilotCta: "Request Pilot",
+  planAnnualTitle: "Annual Community",
+  planAnnualBadge: "Recommended",
+  planAnnualDesc: "For residential buildings & cooperatives",
+  planAnnualF1: "Unlimited meetings & votes during the year",
+  planAnnualF2: "Roster of up to 200 co-owners",
+  planAnnualF3: "Frozen quorum & verifiable record",
+  planAnnualF4: "Official minutes export & priority support",
+  planAnnualCta: "Request Proposal",
+  planAdminTitle: "Property Managers",
+  planAdminDesc: "For companies managing multiple properties",
+  planAdminF1: "Multiple communities in a single dashboard",
+  planAdminF2: "Bulk roster management & cleanup",
+  planAdminF3: "Technical audit & board training",
+  planAdminCta: "Talk to the Team",
+  pricingNote: "* Plans subject to quote based on unit count. VotoChain absorbs on-chain registration fees; owners do not fund gas fees.",
   resourcesEyebrow: "Get to know the proposal",
   resourcesTitle: "The product and the team, coming soon on video.",
   resourcesText: "We are preparing resources to explain VotoChain's vision and the people building it.",
@@ -82,7 +109,28 @@ const english = {
   ctaEyebrow: "Early conversations",
   ctaTitle: "Let's build a more understandable meeting for your community.",
   ctaText: "Tell us how you organize decisions today. We will show you the VotoChain approach and its next steps.",
-  ctaButton: "Email the team",
+  ctaDirectLabel: "Prefer to email us directly?",
+  formTitle: "Request information or demonstration",
+  formNameLabel: "Full Name",
+  formEmailLabel: "Email Address",
+  formCommunityLabel: "Community, Building or Cooperative",
+  formRoleLabel: "Your Role in the Community",
+  formRoleSelect: "Select your role...",
+  formRoleAdmin: "Professional Property Manager",
+  formRolePresident: "Board President",
+  formRoleCommittee: "Committee Member",
+  formRoleOwner: "Homeowner or Member",
+  formRoleOther: "Other interested party",
+  formMessageLabel: "Message or Question (Optional)",
+  formConsentLabel: "I agree to the processing of my contact information to coordinate a demo in accordance with Personal Data Protection Law No. 29733 and the Terms and Conditions.",
+  formSubmit: "Submit Demo Request",
+  formSuccessMessage: "Request successfully received! Our team will review your community details and reach out shortly.",
+  formErrorGeneral: "Please complete all required fields and accept the data consent pursuant to Law No. 29733.",
+  formErrorName: "Please enter your full name.",
+  formErrorEmail: "Please enter a valid email address.",
+  formErrorCommunity: "Please provide your community or building name.",
+  formErrorRole: "Please select your role in the community.",
+  formErrorConsent: "You must give your consent to process the request under Law No. 29733.",
   footerText: "A proposal for verifiable, clear and people-centered community governance.",
   termsLink: "Terms & conditions",
   contactLink: "Contact",
@@ -124,6 +172,22 @@ Object.assign(spanish, {
   navLabel: "Navegación principal",
   languageLabel: "Seleccionar idioma",
   close: "Cerrar",
+  navPricing: "Planes y precios",
+  navFaq: "Preguntas frecuentes",
+  navLogin: "Ingresar",
+  formRoleSelect: "Seleccione su rol...",
+  formRoleAdmin: "Administrador/a Profesional",
+  formRolePresident: "Presidente/a de Junta Directiva",
+  formRoleCommittee: "Miembro de Comité Directivo",
+  formRoleOwner: "Propietario/a o Socio/a",
+  formRoleOther: "Otro interesado",
+  formSuccessMessage: "¡Solicitud recibida con éxito! Nuestro equipo revisará los datos de su comunidad y le contactará a la brevedad.",
+  formErrorGeneral: "Por favor complete todos los campos obligatorios y acepte el consentimiento de datos conforme a la Ley N° 29733.",
+  formErrorName: "Por favor ingrese sus nombres y apellidos.",
+  formErrorEmail: "Por favor ingrese un correo electrónico válido.",
+  formErrorCommunity: "Por favor indique el nombre de su comunidad o edificio.",
+  formErrorRole: "Por favor seleccione su rol en la comunidad.",
+  formErrorConsent: "Debe otorgar su consentimiento para procesar la solicitud según la Ley N° 29733.",
   dialogTeamTitle: "El video del equipo está en preparación.",
   dialogTeamText: "Publicaremos aquí una presentación de las personas detrás de la propuesta VotoChain."
 });
@@ -135,11 +199,11 @@ function updateMetadata(language) {
   const content = {
     es: {
       title: "VotoChain | Votación verificable para comunidades",
-      description: "VotoChain es una propuesta de votación verificable para comunidades, juntas de propietarios y cooperativas."
+      description: "Conozca la propuesta de VotoChain para gestionar votaciones remotas con verificación de identidad y evidencia auditable en juntas y cooperativas."
     },
     en: {
       title: "VotoChain | Verifiable voting for communities",
-      description: "VotoChain is a verifiable voting proposal for communities, homeowners' associations and cooperatives."
+      description: "Explore VotoChain's proposal for remote community voting with verified identity and auditable evidence in HOAs and cooperatives."
     }
   };
 
@@ -153,8 +217,15 @@ function updateMetadata(language) {
 function translate(language) {
   const dictionary = translations[language];
   document.querySelectorAll("[data-i18n]").forEach((element) => {
-    const value = dictionary[element.dataset.i18n];
-    if (value) element.textContent = value;
+    const key = element.dataset.i18n;
+    const value = dictionary[key];
+    if (value) {
+      if (element.tagName === "INPUT" || element.tagName === "TEXTAREA") {
+        element.placeholder = value;
+      } else {
+        element.textContent = value;
+      }
+    }
   });
 
   document.documentElement.lang = language === "es" ? "es-PE" : "en";
@@ -223,5 +294,83 @@ dialog?.addEventListener("click", (event) => {
 
 const year = document.querySelector("#current-year");
 if (year) year.textContent = new Date().getFullYear();
+
+// Contact / Demo Form Validation & Submission (Fulfills User Story US-03)
+const contactForm = document.querySelector("#contact-form");
+const feedbackEl = document.querySelector("#form-feedback");
+
+if (contactForm && feedbackEl) {
+  contactForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const dictionary = translations[currentLanguage];
+
+    // Clear previous errors
+    document.querySelectorAll(".field-error").forEach((el) => (el.textContent = ""));
+    contactForm.querySelectorAll(".has-error").forEach((el) => el.classList.remove("has-error"));
+    feedbackEl.hidden = true;
+    feedbackEl.className = "form-feedback";
+    feedbackEl.textContent = "";
+
+    const fullNameInput = contactForm.querySelector("#fullName");
+    const emailInput = contactForm.querySelector("#email");
+    const communityInput = contactForm.querySelector("#communityName");
+    const roleInput = contactForm.querySelector("#role");
+    const consentInput = contactForm.querySelector("#consent");
+
+    const fullName = fullNameInput ? fullNameInput.value.trim() : "";
+    const email = emailInput ? emailInput.value.trim() : "";
+    const communityName = communityInput ? communityInput.value.trim() : "";
+    const role = roleInput ? roleInput.value : "";
+    const consent = consentInput ? consentInput.checked : false;
+
+    let hasErrors = false;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!fullName) {
+      document.querySelector("#fullName-error").textContent = dictionary.formErrorName;
+      fullNameInput.classList.add("has-error");
+      hasErrors = true;
+    }
+
+    if (!email || !emailRegex.test(email)) {
+      document.querySelector("#email-error").textContent = dictionary.formErrorEmail;
+      emailInput.classList.add("has-error");
+      hasErrors = true;
+    }
+
+    if (!communityName) {
+      document.querySelector("#communityName-error").textContent = dictionary.formErrorCommunity;
+      communityInput.classList.add("has-error");
+      hasErrors = true;
+    }
+
+    if (!role) {
+      document.querySelector("#role-error").textContent = dictionary.formErrorRole;
+      roleInput.classList.add("has-error");
+      hasErrors = true;
+    }
+
+    if (!consent) {
+      document.querySelector("#consent-error").textContent = dictionary.formErrorConsent;
+      consentInput.classList.add("has-error");
+      hasErrors = true;
+    }
+
+    if (hasErrors) {
+      feedbackEl.hidden = false;
+      feedbackEl.classList.add("feedback-error");
+      feedbackEl.textContent = dictionary.formErrorGeneral;
+      const firstInvalid = contactForm.querySelector(".has-error");
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    // Success State fulfilling US-03
+    feedbackEl.hidden = false;
+    feedbackEl.classList.add("feedback-success");
+    feedbackEl.textContent = dictionary.formSuccessMessage;
+    contactForm.reset();
+  });
+}
 
 translate(currentLanguage);

@@ -3,20 +3,97 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VotoChain | Votación verificable para comunidades</title>
     <meta
       name="description"
-      content="VotoChain es una propuesta de votación verificable para comunidades, juntas de propietarios y cooperativas."
+      content="Conozca la propuesta de VotoChain para gestionar votaciones remotas con verificación de identidad y evidencia auditable en juntas y cooperativas."
     />
+    <meta
+      name="keywords"
+      content="votación electrónica, junta de propietarios, asamblea virtual, VotoChain, gobernanza comunitaria, blockchain"
+    />
+    <meta name="author" content="Morocoders" />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#1E3A8A" />
-    <title>VotoChain | Votación verificable para comunidades</title>
+    <link rel="canonical" href="https://votochain.pe/" />
+
+    <!-- Open Graph / Redes Sociales -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://votochain.pe/" />
+    <meta property="og:title" content="VotoChain: votación verificable para comunidades" />
+    <meta
+      property="og:description"
+      content="Conozca la propuesta de VotoChain para gestionar votaciones remotas con verificación de identidad y evidencia auditable en juntas y cooperativas."
+    />
+    <meta property="og:image" content="https://votochain.pe/assets/og-home.png" />
+    <meta property="og:image:alt" content="Plataforma de votación electrónica VotoChain" />
+    <meta property="og:locale" content="es_PE" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="VotoChain: votación verificable para comunidades" />
+    <meta
+      name="twitter:description"
+      content="Votación remota con identidad verificada y evidencia auditable para juntas de propietarios y cooperativas."
+    />
+    <meta name="twitter:image" content="https://votochain.pe/assets/og-home.png" />
+
+    <!-- Favicon SVG -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231E3A8A%22/><path d=%22M30 50 L45 65 L70 35%22 fill=%22none%22 stroke=%22white%22 stroke-width=%2210%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>"
+      type="image/svg+xml"
+    />
+
+    <!-- Structured Data JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://votochain.pe/#organization",
+          "name": "Morocoders",
+          "url": "https://votochain.pe",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "equipo@votochain.pe",
+            "contactType": "customer service"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://votochain.pe/#website",
+          "url": "https://votochain.pe",
+          "name": "VotoChain",
+          "description": "Plataforma de gobernanza comunitaria con votación remota verificable y evidencia auditable.",
+          "publisher": { "@id": "https://votochain.pe/#organization" },
+          "inLanguage": "es-PE"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "VotoChain",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "description": "Propuesta de votación electrónica verificable para juntas de propietarios y cooperativas con biometría facial y registro auditable.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "PEN"
+          }
+        }
+      ]
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=2" />
-    <script src="app.js?v=2" defer></script>
+    <link rel="stylesheet" href="styles.css?v=4" />
+    <script src="app.js?v=4" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content" data-i18n="skipLink">Saltar al contenido</a>
@@ -32,7 +109,9 @@
           <a href="#como-funciona" data-i18n="navHow">Cómo funciona</a>
           <a href="#seguridad" data-i18n="navSecurity">Seguridad y privacidad</a>
           <a href="#para-quien" data-i18n="navForWho">Para su comunidad</a>
+          <a href="#planes" data-i18n="navPricing">Planes y precios</a>
           <a href="#recursos" data-i18n="navResources">Recursos</a>
+          <a href="#faq" data-i18n="navFaq">Preguntas frecuentes</a>
         </nav>
 
         <div class="nav-actions">
@@ -40,6 +119,7 @@
             <button type="button" class="lang-button is-active" data-language="es" aria-pressed="true">ES</button>
             <button type="button" class="lang-button" data-language="en" aria-pressed="false">EN</button>
           </div>
+          <a class="button button-small button-outline" href="#inicio" data-i18n="navLogin">Ingresar</a>
           <a class="button button-small button-primary" href="#contacto" data-i18n="navCta">Solicitar demo</a>
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
             <span class="sr-only" data-i18n="menu">Abrir menú</span>
@@ -56,7 +136,8 @@
             <p class="eyebrow" data-i18n="heroEyebrow">Gobernanza comunitaria, con evidencia</p>
             <h1 data-i18n="heroTitle">Decisiones de comunidad claras, verificables y humanas.</h1>
             <p class="hero-lede" data-i18n="heroText">
-              VotoChain propone una experiencia simple para organizar votaciones, verificar identidad y consultar evidencia sin pedirle a las personas que entiendan blockchain.
+              VotoChain propone una experiencia simple para organizar votaciones, verificar identidad y consultar
+              evidencia sin pedirle a las personas que entiendan blockchain.
             </p>
             <div class="hero-actions">
               <a class="button button-primary" href="#contacto" data-i18n="heroPrimary">Conversemos sobre su comunidad</a>
@@ -83,7 +164,9 @@
               </div>
               <span data-i18n="previewRequired">60% requerido</span>
             </div>
-            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><span></span></div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+              <span></span>
+            </div>
             <div class="receipt-row">
               <span class="receipt-icon" aria-hidden="true">↗</span>
               <div>
@@ -130,12 +213,20 @@
             <article class="audience-card">
               <span class="card-label" data-i18n="adminLabel">Para administradoras y directivas</span>
               <h3 data-i18n="adminTitle">Gestione cada etapa de la asamblea.</h3>
-              <ul><li data-i18n="adminOne">Comunidad, padrón y políticas de votación</li><li data-i18n="adminTwo">Propuestas, participación y seguimiento</li><li data-i18n="adminThree">Resultados construidos sólo con estados confirmados</li></ul>
+              <ul>
+                <li data-i18n="adminOne">Comunidad, padrón y políticas de votación</li>
+                <li data-i18n="adminTwo">Propuestas, participación y seguimiento</li>
+                <li data-i18n="adminThree">Resultados construidos sólo con estados confirmados</li>
+              </ul>
             </article>
             <article class="audience-card audience-card-dark">
               <span class="card-label" data-i18n="voterLabel">Para propietarios y socios</span>
               <h3 data-i18n="voterTitle">Vote desde donde esté, con información clara.</h3>
-              <ul><li data-i18n="voterOne">Propuestas y opciones explicadas antes de confirmar</li><li data-i18n="voterTwo">Verificación de identidad con instrucciones comprensibles</li><li data-i18n="voterThree">Constancia y estado del registro a la mano</li></ul>
+              <ul>
+                <li data-i18n="voterOne">Propuestas y opciones explicadas antes de confirmar</li>
+                <li data-i18n="voterTwo">Verificación de identidad con instrucciones comprensibles</li>
+                <li data-i18n="voterThree">Constancia y estado del registro a la mano</li>
+              </ul>
             </article>
           </div>
         </div>
@@ -156,6 +247,56 @@
         </div>
       </section>
 
+      <!-- Sección Planes y Precios -->
+      <section id="planes" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="pricingEyebrow">Planes y Precios</p>
+            <h2 data-i18n="pricingTitle">Opciones transparentes según el tamaño de su comunidad.</h2>
+            <p data-i18n="pricingText">Sin compra de criptomonedas ni costos de red para los votantes. Diseñado para optimizar la gobernanza comunitaria.</p>
+          </div>
+          <div class="pricing-grid">
+            <article class="pricing-card">
+              <span class="card-label" data-i18n="planPilotTitle">Asamblea Piloto</span>
+              <h3 data-i18n="planPilotDesc">Ideal para evaluar VotoChain en una primera junta</h3>
+              <ul class="pricing-features">
+                <li data-i18n="planPilotF1">1 asamblea extraordinaria o de prueba</li>
+                <li data-i18n="planPilotF2">Padrón de hasta 50 miembros</li>
+                <li data-i18n="planPilotF3">Verificación facial y constancia digital</li>
+              </ul>
+              <a class="button button-outline button-block" href="#contacto" data-i18n="planPilotCta">Solicitar Piloto</a>
+            </article>
+
+            <article class="pricing-card pricing-featured">
+              <span class="pricing-badge" data-i18n="planAnnualBadge">Recomendado</span>
+              <span class="card-label" data-i18n="planAnnualTitle">Comunidad Anual</span>
+              <h3 data-i18n="planAnnualDesc">Para edificios y cooperativas residenciales</h3>
+              <ul class="pricing-features">
+                <li data-i18n="planAnnualF1">Asambleas y votaciones ilimitadas en el año</li>
+                <li data-i18n="planAnnualF2">Padrón de hasta 200 copropietarios</li>
+                <li data-i18n="planAnnualF3">Cuórum congelado y registro verificable</li>
+                <li data-i18n="planAnnualF4">Exportación de actas y soporte preferente</li>
+              </ul>
+              <a class="button button-primary button-block" href="#contacto" data-i18n="planAnnualCta">Solicitar Propuesta</a>
+            </article>
+
+            <article class="pricing-card">
+              <span class="card-label" data-i18n="planAdminTitle">Administradoras</span>
+              <h3 data-i18n="planAdminDesc">Para empresas que gestionan múltiples predios</h3>
+              <ul class="pricing-features">
+                <li data-i18n="planAdminF1">Múltiples comunidades bajo un mismo panel</li>
+                <li data-i18n="planAdminF2">Gestión masiva y regularización de padrones</li>
+                <li data-i18n="planAdminF3">Auditoría técnica y capacitación a directivas</li>
+              </ul>
+              <a class="button button-outline button-block" href="#contacto" data-i18n="planAdminCta">Conversar con el Equipo</a>
+            </article>
+          </div>
+          <p class="pricing-disclaimer" data-i18n="pricingNote">
+            * Planes sujetos a cotización según número de unidades. VotoChain absorbe la comisión de registro on-chain; los propietarios no financian gas fees.
+          </p>
+        </div>
+      </section>
+
       <section id="recursos" class="section">
         <div class="container">
           <div class="section-heading">
@@ -166,7 +307,14 @@
           <div class="video-grid">
             <article class="video-card">
               <div class="video-placeholder video-product">
-                <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&amp;fit=crop&amp;w=1200&amp;q=72" alt="" width="1200" height="800" loading="lazy" decoding="async" />
+                <img
+                  src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&amp;fit=crop&amp;w=1200&amp;q=72"
+                  alt=""
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span class="video-orbit orbit-one"></span>
                 <span class="video-orbit orbit-two"></span>
                 <button class="play-button" type="button" data-video="product" aria-haspopup="dialog">
@@ -181,7 +329,14 @@
             </article>
             <article class="video-card">
               <div class="video-placeholder video-team">
-                <img src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&amp;fit=crop&amp;w=1200&amp;q=72" alt="" width="1200" height="800" loading="lazy" decoding="async" />
+                <img
+                  src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&amp;fit=crop&amp;w=1200&amp;q=72"
+                  alt=""
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span class="team-shape shape-one"></span>
                 <span class="team-shape shape-two"></span>
                 <span class="team-shape shape-three"></span>
@@ -199,7 +354,7 @@
         </div>
       </section>
 
-      <section class="section section-soft">
+      <section id="faq" class="section section-soft">
         <div class="container faq-layout">
           <div class="section-heading align-left">
             <p class="eyebrow" data-i18n="faqEyebrow">Preguntas frecuentes</p>
@@ -223,13 +378,72 @@
       </section>
 
       <section id="contacto" class="section cta-section">
-        <div class="container cta-card">
-          <div>
+        <div class="container cta-layout">
+          <div class="cta-info">
             <p class="eyebrow eyebrow-light" data-i18n="ctaEyebrow">Primeras conversaciones</p>
             <h2 data-i18n="ctaTitle">Construyamos una asamblea más comprensible para su comunidad.</h2>
             <p data-i18n="ctaText">Cuéntenos cómo hoy organizan sus decisiones. Le mostraremos el enfoque de VotoChain y sus próximos pasos.</p>
+            <div class="cta-direct">
+              <span data-i18n="ctaDirectLabel">¿Prefiere escribirnos directamente?</span>
+              <a href="mailto:equipo@votochain.pe" class="direct-email-link">equipo@votochain.pe</a>
+            </div>
           </div>
-          <a class="button button-light" href="mailto:equipo@votochain.pe" data-i18n="ctaButton">Escribir al equipo</a>
+
+          <div class="cta-form-container">
+            <form id="contact-form" class="contact-form" novalidate>
+              <h3 class="form-title" data-i18n="formTitle">Solicitar información o demostración</h3>
+
+              <div id="form-feedback" class="form-feedback" aria-live="polite" hidden></div>
+
+              <div class="form-group">
+                <label for="fullName"><span data-i18n="formNameLabel">Nombres y Apellidos</span> <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="fullName" name="fullName" required placeholder="Ej. Patricia Salas" autocomplete="name" />
+                <span class="field-error" id="fullName-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="email"><span data-i18n="formEmailLabel">Correo Electrónico</span> <span class="required" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="patricia@micomunidad.pe" autocomplete="email" />
+                <span class="field-error" id="email-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="communityName"><span data-i18n="formCommunityLabel">Comunidad, Edificio o Cooperativa</span> <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="communityName" name="communityName" required placeholder="Ej. Residencial Las Palmeras" />
+                <span class="field-error" id="communityName-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="role"><span data-i18n="formRoleLabel">Su Rol en la Comunidad</span> <span class="required" aria-hidden="true">*</span></label>
+                <select id="role" name="role" required>
+                  <option value="" disabled selected data-i18n="formRoleSelect">Seleccione su rol...</option>
+                  <option value="admin" data-i18n="formRoleAdmin">Administrador/a Profesional</option>
+                  <option value="president" data-i18n="formRolePresident">Presidente/a de Junta Directiva</option>
+                  <option value="committee" data-i18n="formRoleCommittee">Miembro de Comité Directivo</option>
+                  <option value="owner" data-i18n="formRoleOwner">Propietario/a o Socio/a</option>
+                  <option value="other" data-i18n="formRoleOther">Otro interesado</option>
+                </select>
+                <span class="field-error" id="role-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="message" data-i18n="formMessageLabel">Mensaje o Consulta (Opcional)</label>
+                <textarea id="message" name="message" rows="3" placeholder="¿Cuántas unidades o miembros conforman su comunidad?"></textarea>
+              </div>
+
+              <div class="form-group form-consent">
+                <label class="checkbox-label" for="consent">
+                  <input type="checkbox" id="consent" name="consent" required />
+                  <span class="checkbox-text" data-i18n="formConsentLabel">Acepto el tratamiento de mis datos de contacto para la coordinación de la demostración e información conforme a la Ley N° 29733 de Protección de Datos Personales y los <a href="terms.html" target="_blank" rel="noopener">Términos y Condiciones</a>.</span>
+                </label>
+                <span class="field-error" id="consent-error" aria-live="polite"></span>
+              </div>
+
+              <button type="submit" class="button button-light button-block" id="submit-btn" data-i18n="formSubmit">
+                Enviar Solicitud de Demostración
+              </button>
+            </form>
+          </div>
         </div>
       </section>
     </main>
@@ -246,8 +460,10 @@
         <div class="footer-links">
           <a href="#como-funciona" data-i18n="navHow">Cómo funciona</a>
           <a href="#seguridad" data-i18n="navSecurity">Seguridad y privacidad</a>
+          <a href="#planes" data-i18n="navPricing">Planes y precios</a>
+          <a href="#faq" data-i18n="navFaq">Preguntas frecuentes</a>
           <a href="terms.html" data-i18n="termsLink">Términos y condiciones</a>
-          <a href="mailto:equipo@votochain.pe" data-i18n="contactLink">Contacto</a>
+          <a href="#contacto" data-i18n="contactLink">Contacto</a>
         </div>
       </div>
       <div class="container footer-bottom">
