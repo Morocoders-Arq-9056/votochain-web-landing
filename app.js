@@ -88,9 +88,11 @@ const english = {
   pricingNote: "* Plans subject to quote based on unit count. VotoChain absorbs on-chain registration fees; owners do not fund gas fees.",
   resourcesEyebrow: "Get to know the proposal",
   resourcesTitle: "Get to know VotoChain on video.",
-  resourcesText: "Watch the product demo. The team video is coming soon.",
+  resourcesText: "Discover the product and the people behind VotoChain.",
   watchProductOnYouTube: "Watch on YouTube",
   productPlayerTitle: "VotoChain product demonstration",
+  teamPlayerTitle: "VotoChain team video",
+  watchTeamOnYouTube: "Watch on YouTube",
   watchTeam: "Watch team video",
   videoSoon: "Coming soon",
   productVideoEyebrow: "Product video",
@@ -272,14 +274,6 @@ if (menuToggle && primaryNav) {
     });
   });
 }
-
-const dialog = document.querySelector("#video-dialog");
-document.querySelector('[data-video="team"]')?.addEventListener("click", () => dialog?.showModal());
-
-dialog?.querySelector(".dialog-close")?.addEventListener("click", () => dialog.close());
-dialog?.addEventListener("click", (event) => {
-  if (event.target === dialog) dialog.close();
-});
 
 const year = document.querySelector("#current-year");
 if (year) year.textContent = new Date().getFullYear();

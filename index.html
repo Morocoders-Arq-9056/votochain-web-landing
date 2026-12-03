@@ -297,7 +297,7 @@
           <div class="section-heading">
             <p class="eyebrow" data-i18n="resourcesEyebrow">Conozca la propuesta</p>
             <h2 data-i18n="resourcesTitle">Conozca VotoChain en video.</h2>
-            <p data-i18n="resourcesText">Vea la demostración del producto. El video del equipo estará disponible próximamente.</p>
+            <p data-i18n="resourcesText">Conozca el producto y a las personas detrás de VotoChain.</p>
           </div>
           <div class="video-grid">
             <article id="video-producto" class="video-card">
@@ -321,28 +321,13 @@
                 <a class="text-link" href="https://youtu.be/2r9c_2SZAds" data-i18n="watchProductOnYouTube">Ver en YouTube</a>
               </p>
             </article>
-            <article class="video-card">
-              <div class="video-placeholder video-team">
-                <img
-                  src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&amp;fit=crop&amp;w=1200&amp;q=72"
-                  alt=""
-                  width="1200"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="team-shape shape-one"></span>
-                <span class="team-shape shape-two"></span>
-                <span class="team-shape shape-three"></span>
-                <button class="play-button" type="button" data-video="team" aria-haspopup="dialog">
-                  <span aria-hidden="true">▶</span>
-                  <span class="sr-only" data-i18n="watchTeam">Ver video del equipo</span>
-                </button>
-                <span class="video-tag" data-i18n="videoSoon">Próximamente</span>
+            <article id="video-equipo" class="video-card">
+              <div class="video-embed">
+                <iframe src="https://www.youtube-nocookie.com/embed/F09OjlvHHDc" title="Video del equipo de VotoChain" data-i18n-title="teamPlayerTitle" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
               </div>
               <p class="eyebrow" data-i18n="teamVideoEyebrow">Video del equipo</p>
               <h3 data-i18n="teamVideoTitle">Las personas detrás de la propuesta.</h3>
-              <p data-i18n="teamVideoText">Conozca al equipo multidisciplinario que investiga y diseña VotoChain.</p>
+              <p><span data-i18n="teamVideoText">Conozca al equipo multidisciplinario que investiga y diseña VotoChain.</span> <a class="text-link" href="https://youtu.be/F09OjlvHHDc" data-i18n="watchTeamOnYouTube">Ver en YouTube</a></p>
             </article>
           </div>
         </div>
@@ -466,12 +451,5 @@
       </div>
     </footer>
 
-    <dialog id="video-dialog" class="video-dialog" aria-labelledby="video-dialog-title">
-      <button class="dialog-close" type="button" aria-label="Cerrar">×</button>
-      <div class="dialog-visual" aria-hidden="true"><span>▶</span></div>
-      <p class="eyebrow" data-i18n="videoSoon">Próximamente</p>
-      <h2 id="video-dialog-title" data-i18n="dialogTeamTitle">El video del equipo está en preparación.</h2>
-      <p data-i18n="dialogTeamText">Publicaremos aquí una presentación de las personas detrás de la propuesta VotoChain.</p>
-    </dialog>
   </body>
 </html>
