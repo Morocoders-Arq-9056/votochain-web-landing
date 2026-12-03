@@ -87,8 +87,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=9" />
-    <script src="app.js?v=4" defer></script>
+    <link rel="stylesheet" href="styles.css?v=10" />
+    <script src="app.js?v=5" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content" data-i18n="skipLink">Saltar al contenido</a>
@@ -296,31 +296,30 @@
         <div class="container">
           <div class="section-heading">
             <p class="eyebrow" data-i18n="resourcesEyebrow">Conozca la propuesta</p>
-            <h2 data-i18n="resourcesTitle">El producto y el equipo, próximamente en video.</h2>
-            <p data-i18n="resourcesText">Estamos preparando recursos para explicar la visión de VotoChain y a las personas que la construyen.</p>
+            <h2 data-i18n="resourcesTitle">Conozca VotoChain en video.</h2>
+            <p data-i18n="resourcesText">Vea la demostración del producto. El video del equipo estará disponible próximamente.</p>
           </div>
           <div class="video-grid">
-            <article class="video-card">
-              <div class="video-placeholder video-product">
-                <img
-                  src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&amp;fit=crop&amp;w=1200&amp;q=72"
-                  alt=""
-                  width="1200"
-                  height="800"
+            <article id="video-producto" class="video-card">
+              <div class="video-embed">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/2r9c_2SZAds"
+                  title="Demostración de VotoChain"
+                  data-i18n-title="productPlayerTitle"
+                  width="560"
+                  height="315"
                   loading="lazy"
-                  decoding="async"
-                />
-                <span class="video-orbit orbit-one"></span>
-                <span class="video-orbit orbit-two"></span>
-                <button class="play-button" type="button" data-video="product" aria-haspopup="dialog">
-                  <span aria-hidden="true">▶</span>
-                  <span class="sr-only" data-i18n="watchProduct">Ver video del producto</span>
-                </button>
-                <span class="video-tag" data-i18n="videoSoon">Próximamente</span>
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="encrypted-media; picture-in-picture; fullscreen"
+                  allowfullscreen
+                ></iframe>
               </div>
               <p class="eyebrow" data-i18n="productVideoEyebrow">Video del producto</p>
               <h3 data-i18n="productVideoTitle">Una introducción a la experiencia VotoChain.</h3>
-              <p data-i18n="productVideoText">Recorra los principios de diseño, el flujo de votación y el valor para una comunidad.</p>
+              <p>
+                <span data-i18n="productVideoText">Conozca la propuesta y vea una demostración de la plataforma.</span>
+                <a class="text-link" href="https://youtu.be/2r9c_2SZAds" data-i18n="watchProductOnYouTube">Ver en YouTube</a>
+              </p>
             </article>
             <article class="video-card">
               <div class="video-placeholder video-team">
@@ -471,8 +470,8 @@
       <button class="dialog-close" type="button" aria-label="Cerrar">×</button>
       <div class="dialog-visual" aria-hidden="true"><span>▶</span></div>
       <p class="eyebrow" data-i18n="videoSoon">Próximamente</p>
-      <h2 id="video-dialog-title" data-i18n="dialogProductTitle">El video del producto está en preparación.</h2>
-      <p id="video-dialog-text" data-i18n="dialogProductText">Publicaremos aquí una explicación breve y accesible de la experiencia VotoChain.</p>
+      <h2 id="video-dialog-title" data-i18n="dialogTeamTitle">El video del equipo está en preparación.</h2>
+      <p data-i18n="dialogTeamText">Publicaremos aquí una presentación de las personas detrás de la propuesta VotoChain.</p>
     </dialog>
   </body>
 </html>

@@ -87,14 +87,15 @@ const english = {
   planAdminCta: "Talk to the Team",
   pricingNote: "* Plans subject to quote based on unit count. VotoChain absorbs on-chain registration fees; owners do not fund gas fees.",
   resourcesEyebrow: "Get to know the proposal",
-  resourcesTitle: "The product and the team, coming soon on video.",
-  resourcesText: "We are preparing resources to explain VotoChain's vision and the people building it.",
-  watchProduct: "Watch product video",
+  resourcesTitle: "Get to know VotoChain on video.",
+  resourcesText: "Watch the product demo. The team video is coming soon.",
+  watchProductOnYouTube: "Watch on YouTube",
+  productPlayerTitle: "VotoChain product demonstration",
   watchTeam: "Watch team video",
   videoSoon: "Coming soon",
   productVideoEyebrow: "Product video",
   productVideoTitle: "An introduction to the VotoChain experience.",
-  productVideoText: "Explore the design principles, voting flow and value for a community.",
+  productVideoText: "Learn about the proposal and watch a demo of the platform.",
   teamVideoEyebrow: "Team video",
   teamVideoTitle: "The people behind the proposal.",
   teamVideoText: "Meet the multidisciplinary team researching and designing VotoChain.",
@@ -135,8 +136,6 @@ const english = {
   termsLink: "Terms & conditions",
   contactLink: "Contact",
   footerDraft: "Informational site · Proposal in development",
-  dialogProductTitle: "The product video is in preparation.",
-  dialogProductText: "We will publish a concise and accessible explanation of the VotoChain experience here.",
   dialogTeamTitle: "The team video is in preparation.",
   dialogTeamText: "We will publish an introduction to the people behind the VotoChain proposal here.",
   termsTitle: "Terms and conditions",
@@ -172,6 +171,7 @@ Object.assign(spanish, {
   navLabel: "Navegación principal",
   languageLabel: "Seleccionar idioma",
   close: "Cerrar",
+  productPlayerTitle: "Demostración de VotoChain",
   navPricing: "Planes y precios",
   navFaq: "Preguntas frecuentes",
   navLogin: "Ingresar",
@@ -240,6 +240,9 @@ function translate(language) {
   document.querySelectorAll(".language-switch").forEach((switcher) => {
     switcher.setAttribute("aria-label", dictionary.languageLabel);
   });
+  document.querySelectorAll("[data-i18n-title]").forEach((element) => {
+    element.title = dictionary[element.dataset.i18nTitle] || element.title;
+  });
   dialog?.querySelector(".dialog-close")?.setAttribute("aria-label", dictionary.close);
 
   updateMetadata(language);
@@ -271,21 +274,7 @@ if (menuToggle && primaryNav) {
 }
 
 const dialog = document.querySelector("#video-dialog");
-const dialogTitle = document.querySelector("#video-dialog-title");
-const dialogText = document.querySelector("#video-dialog-text");
-
-function openVideoDialog(type) {
-  if (!dialog || !dialogTitle || !dialogText) return;
-  const prefix = type === "team" ? "dialogTeam" : "dialogProduct";
-  const dictionary = translations[currentLanguage];
-  dialogTitle.textContent = dictionary[prefix + "Title"];
-  dialogText.textContent = dictionary[prefix + "Text"];
-  dialog.showModal();
-}
-
-document.querySelectorAll("[data-video]").forEach((button) => {
-  button.addEventListener("click", () => openVideoDialog(button.dataset.video));
-});
+document.querySelector('[data-video="team"]')?.addEventListener("click", () => dialog?.showModal());
 
 dialog?.querySelector(".dialog-close")?.addEventListener("click", () => dialog.close());
 dialog?.addEventListener("click", (event) => {
